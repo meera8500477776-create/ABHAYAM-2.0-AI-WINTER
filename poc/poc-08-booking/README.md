@@ -1,0 +1,2 @@
+# POC-08 Demo booking
+Install requirements. Run `python demo.py seats`, `python demo.py book A1`, then `python demo.py verify TOKEN` or `python demo.py redeem TOKEN` using the printed token. QR contains the opaque token; scanner UI is pending. Prices and inventory are synthetic, no payments. Run `python -m unittest discover -v`. Local only: user authentication, event isolation, QR scanning and browser integration pending. Keep tokens private.
