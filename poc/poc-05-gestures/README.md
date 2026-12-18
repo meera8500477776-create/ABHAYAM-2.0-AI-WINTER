@@ -1,0 +1,2 @@
+# POC-05 Gesture Studio
+Install requirements in Python 3.11. Download the Gesture Recognizer task model from the official MediaPipe documentation https://ai.google.dev/edge/mediapipe/solutions/vision/gesture_recognizer . Run `python gestures.py --model gesture_recognizer.task` and press Q to exit. Camera frames are processed locally and not saved. Seven predefined gestures only; not a sign language translator. No automatic safety actions. Run `python -m unittest discover -v` for mapping tests. Live camera, dependency compatibility and model licensing remain to be verified.
