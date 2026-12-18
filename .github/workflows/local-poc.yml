@@ -14,3 +14,7 @@ jobs:
       - run: python -m unittest discover -s poc/poc-03-sound-radar -v
       - run: python -m unittest discover -s poc/poc-04-tts -v
       - run: python -m unittest discover -s poc/poc-05-gestures -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test poc/poc-06-visual-music/bands.test.mjs
