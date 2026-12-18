@@ -1,1 +1,5 @@
 faster-whisper
+tensorflow
+tensorflow-hub
+numpy
+av
