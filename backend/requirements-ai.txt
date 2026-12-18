@@ -4,3 +4,4 @@ tensorflow-hub
 numpy
 av
 piper-tts
+strands-agents[ollama]
