@@ -2,14 +2,19 @@ import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from .database import Database
+from .auth import auth_router, initialize_auth
 
 def create_app(db_path=None):
     db=Database(db_path or os.getenv("ABHAYAM_DB","abhayam.sqlite"))
     @asynccontextmanager
     async def lifespan(app):
         db.initialize()
+        initialize_auth(db)
         yield
     app=FastAPI(title="ABHAYAM 2.0 AI WINTER",version="0.1.0",lifespan=lifespan)
+    router, current_user = auth_router(db)
+    app.include_router(router)
+    app.state.current_user = current_user
     @app.get("/health")
     def health(): return {"status":"ok","mode":"local"}
     @app.get("/ready")
