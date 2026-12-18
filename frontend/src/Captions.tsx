@@ -1,8 +1,9 @@
+import {readPreferences} from './Settings';
 import {useEffect,useRef,useState} from 'react';
 import {Mic,Square,Maximize} from 'lucide-react';
 type Line={time:string;text:string};
 export default function Captions(){
- const [lines,setLines]=useState<Line[]>([]),[running,setRunning]=useState(false),[status,setStatus]=useState('Ready'),[language,setLanguage]=useState('en'),[size,setSize]=useState(28);
+ const [lines,setLines]=useState<Line[]>([]),[running,setRunning]=useState(false),[status,setStatus]=useState('Ready'),[language,setLanguage]=useState(()=>readPreferences().language),[size,setSize]=useState(()=>readPreferences().captions);
  const stream=useRef<MediaStream|null>(null),rec=useRef<MediaRecorder|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),generation=useRef(0),panel=useRef<HTMLDivElement>(null),pending=useRef<AbortController|null>(null);
  function stop(){generation.current++;if(timer.current)clearTimeout(timer.current);pending.current?.abort();if(rec.current?.state==='recording')rec.current.stop();stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;setRunning(false);setStatus('Stopped');}
  useEffect(()=>()=>{generation.current++;if(timer.current)clearTimeout(timer.current);pending.current?.abort();if(rec.current?.state==='recording')rec.current.stop();stream.current?.getTracks().forEach(t=>t.stop());},[]);
