@@ -1,7 +1,8 @@
+import {readPreferences} from './Settings';
 import {useEffect,useRef,useState} from 'react';
 import {Music,Mic,Square} from 'lucide-react';
 export default function Festive(){
- const [running,setRunning]=useState(false),[status,setStatus]=useState('Ready'),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),[vibration,setVibration]=useState(false),[level,setLevel]=useState(0),[now,setNow]=useState(Date.now()),[target,setTarget]=useState<number|null>(null);
+ const [running,setRunning]=useState(false),[status,setStatus]=useState('Ready'),[reduced,setReduced]=useState(()=>readPreferences().motion),[vibration,setVibration]=useState(()=>readPreferences().vibration&&'vibrate' in navigator),[level,setLevel]=useState(0),[now,setNow]=useState(Date.now()),[target,setTarget]=useState<number|null>(null);
  const canvas=useRef<HTMLCanvasElement>(null),stream=useRef<MediaStream|null>(null),context=useRef<AudioContext|null>(null),frame=useRef(0),generation=useRef(0),motion=useRef(reduced),vibe=useRef(vibration);
  useEffect(()=>{motion.current=reduced;},[reduced]);useEffect(()=>{vibe.current=vibration;if(!vibration)navigator.vibrate?.(0);},[vibration]);
  useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);const id=sessionStorage.getItem('abhayam_event')||'aurora';const c=new AbortController();fetch('/api/events/'+encodeURIComponent(id),{signal:c.signal}).then(r=>r.ok?r.json():null).then(e=>{if(e&&Number.isFinite(Date.parse(e.starts_at)))setTarget(Date.parse(e.starts_at));}).catch(()=>{});return()=>{clearInterval(t);c.abort();};},[]);
