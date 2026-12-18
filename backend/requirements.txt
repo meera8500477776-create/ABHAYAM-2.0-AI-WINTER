@@ -3,3 +3,4 @@ uvicorn
 httpx
 argon2-cffi
 qrcode[pil]
+websockets
