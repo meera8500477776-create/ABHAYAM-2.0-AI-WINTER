@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from .database import Database
 from .auth import auth_router, initialize_auth
 from .booking import booking_router, initialize_booking
+from .alerts import alerts_router, initialize_alerts
 
 def create_app(db_path=None):
     db=Database(db_path or os.getenv("ABHAYAM_DB","abhayam.sqlite"))
@@ -12,11 +13,13 @@ def create_app(db_path=None):
         db.initialize()
         initialize_auth(db)
         initialize_booking(db)
+        initialize_alerts(db)
         yield
     app=FastAPI(title="ABHAYAM 2.0 AI WINTER",version="0.1.0",lifespan=lifespan)
     router, current_user = auth_router(db)
     app.include_router(router)
     app.include_router(booking_router(db,current_user))
+    app.include_router(alerts_router(db,current_user))
     app.state.current_user = current_user
     @app.get("/health")
     def health(): return {"status":"ok","mode":"local"}
