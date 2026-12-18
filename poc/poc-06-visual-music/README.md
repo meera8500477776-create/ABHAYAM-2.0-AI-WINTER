@@ -1,0 +1,2 @@
+# POC-06 Visual Music
+Run `python -m http.server 8765 --bind 127.0.0.1` in this folder and open http://localhost:8765. Start microphone, play music nearby, and observe frequency bars. Stop releases microphone. Reduced motion slows updates. Run `node --test bands.test.mjs` with Node 22+. No audio storage or paid service. Browser and microphone testing pending; this is a functional prototype, not the final reference design.
