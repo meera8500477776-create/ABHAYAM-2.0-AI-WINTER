@@ -1,0 +1,2 @@
+# POC-03 Sound Radar
+Python 3.11 recommended. Install requirements and run `python radar.py` from this directory. First run downloads YAMNet from TensorFlow Hub; inference is local. Run `python -m unittest discover -v` for synthetic score tests. Microphone chunks are sequential, not gapless. Confidence is a model score, not calibrated probability. RMS is relative signal level, not calibrated decibels. No direction detection or certified emergency detection. Real audio testing pending.
