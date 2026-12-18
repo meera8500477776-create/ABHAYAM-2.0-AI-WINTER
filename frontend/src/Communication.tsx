@@ -1,8 +1,9 @@
+import {readPreferences} from './Settings';
 import {useEffect,useRef,useState} from 'react';
 import {Mic,Volume2,Square} from 'lucide-react';
 const phrases=['Hello! I am deaf or hard of hearing.','Could you please type your message?','Where is my seat?','Where is the accessible entrance?','I need assistance.','Thank you!'];
 export default function Communication(){
- const [text,setText]=useState(''),[reply,setReply]=useState(''),[status,setStatus]=useState('Ready'),[busy,setBusy]=useState(false),[recording,setRecording]=useState(false),[language,setLanguage]=useState('en');
+ const [text,setText]=useState(''),[reply,setReply]=useState(''),[status,setStatus]=useState('Ready'),[busy,setBusy]=useState(false),[recording,setRecording]=useState(false),[language,setLanguage]=useState(()=>readPreferences().language);
  const stream=useRef<MediaStream|null>(null),rec=useRef<MediaRecorder|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),audio=useRef<HTMLAudioElement>(null),url=useRef(''),[source,setSource]=useState(''),active=useRef(true),request=useRef<AbortController|null>(null);
  useEffect(()=>{active.current=true;return()=>{active.current=false;request.current?.abort();if(timer.current)clearTimeout(timer.current);if(rec.current?.state==='recording')rec.current.stop();stream.current?.getTracks().forEach(t=>t.stop());if(url.current)URL.revokeObjectURL(url.current);};},[]);
  function token(){const t=sessionStorage.getItem('abhayam_token');if(!t)throw Error('Sign in on the booking page first.');return t;}
