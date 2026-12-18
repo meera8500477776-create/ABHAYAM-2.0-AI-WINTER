@@ -7,6 +7,7 @@ from .booking import booking_router, initialize_booking
 from .alerts import alerts_router, initialize_alerts
 from .captions import captions_router
 from .radar import radar_router
+from .speech import speech_router
 
 def create_app(db_path=None):
     db=Database(db_path or os.getenv("ABHAYAM_DB","abhayam.sqlite"))
@@ -24,6 +25,7 @@ def create_app(db_path=None):
     app.include_router(alerts_router(db,current_user))
     app.include_router(captions_router(current_user))
     app.include_router(radar_router(current_user))
+    app.include_router(speech_router(current_user))
     app.state.current_user = current_user
     @app.get("/health")
     def health(): return {"status":"ok","mode":"local"}
