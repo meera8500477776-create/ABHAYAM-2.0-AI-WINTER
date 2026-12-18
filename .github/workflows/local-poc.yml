@@ -19,3 +19,4 @@ jobs:
           node-version: '22'
       - run: node --test poc/poc-06-visual-music/bands.test.mjs
       - run: python -m unittest discover -s poc/poc-07-safety -v
+      - run: python -m unittest discover -s poc/poc-08-booking -v
